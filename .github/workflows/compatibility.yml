@@ -133,7 +133,11 @@ jobs:
           test ! -L /var/www/html/public/uploads
           FSTAB_BEFORE=$(if test -f /etc/fstab; then sha256sum /etc/fstab; else echo absent; fi)
           MOUNTS_BEFORE=$(cat /proc/self/mountinfo)
+          useradd -U -M cmc_admin
+          export SUDO_UID=$(id -u cmc_admin)
           hddmount prepare-uploads
+          test "$(stat -c '%U:%G' /var/www/html/uploads)" = cmc_admin:cmc_admin
+          test "$(stat -c '%U:%G' /var/www/html/public/uploads)" = cmc_admin:cmc_admin
           test -d /data/uploads/photo
           test "$(readlink /var/www/html/uploads)" = /data/uploads
           test "$(readlink /var/www/html/public/uploads)" = /data/uploads
@@ -141,7 +145,11 @@ jobs:
           echo 'preserve-system-data' > /data/uploads/keep.txt
           echo 'preserve-other-data' > /data/other.txt
           chmod 700 /data/uploads/photo
+          chown -h root:root /var/www/html/uploads /var/www/html/public/uploads
           hddmount prepare-uploads
+          test "$(stat -c '%U:%G' /var/www/html/uploads)" = cmc_admin:cmc_admin
+          test "$(stat -c '%U:%G' /var/www/html/public/uploads)" = cmc_admin:cmc_admin
+          test "$(stat -c '%U:%G' /data/uploads)" = www-data:www-data
           test "$(cat /var/www/html/public/uploads/keep.txt)" = preserve-system-data
           test "$(stat -c '%a' /data/uploads/photo)" = 700
           test "$(stat -c '%U:%G' /data/uploads/keep.txt)" = root:root

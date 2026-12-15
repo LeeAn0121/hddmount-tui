@@ -182,6 +182,10 @@ func linkWebUploadsAt(root, target string, isMountpoint func(string) bool) (stri
 		logs = append(logs, "링크 생성: "+link+" -> "+target)
 	}
 
+	if err := applyLinkOwner(paths); err != nil {
+		return strings.Join(logs, "\n"), errors.Join(fmt.Errorf("업로드 링크 소유권 설정 실패: %w", err), restoreUploadLinks(changes))
+	}
+
 	return strings.Join(logs, "\n"), nil
 }
 
