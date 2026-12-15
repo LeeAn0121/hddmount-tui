@@ -103,11 +103,11 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.published_tag }}
         run: |
-          curl -fsSL --retry 3 https://github.com/LeeAn0121/hddmount-tui/releases/download/v0.3.7/hddmount-tui_0.3.7_amd64.deb -o /tmp/hddmount-previous.deb
+          curl -fsSL --retry 3 https://github.com/LeeAn0121/hddmount-tui/releases/download/v0.3.9/hddmount-tui_0.3.9_amd64.deb -o /tmp/hddmount-previous.deb
           apt-get install -y --no-install-recommends --allow-downgrades /tmp/hddmount-previous.deb
-          test "$(dpkg-query -W -f='${Version}' hddmount-tui)" = 0.3.7
+          test "$(dpkg-query -W -f='${Version}' hddmount-tui)" = 0.3.9
           VERSION=${RELEASE_TAG#v}
-          dpkg --compare-versions "$VERSION" gt 0.3.7
+          dpkg --compare-versions "$VERSION" gt 0.3.9
           apt-get install -y --no-install-recommends "hddmount-tui=$VERSION"
           test "$(dpkg-query -W -f='${Version}' hddmount-tui)" = "$VERSION"
           apt-cache policy hddmount-tui
