@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hddmount-tui</title>
-<meta name="description" content="hddmount-tui v0.3.9 - Ubuntu 22.04·24.04·26.04 이상 지원 HDD 마운트 TUI/CLI. HDD 없이도 prepare-uploads로 시스템 디스크에 표준 폴더와 두 웹 업로드 링크를 준비합니다.">
+<meta name="description" content="hddmount-tui v0.3.10 - Ubuntu 22.04·24.04·26.04 이상 지원 HDD 마운트 TUI/CLI. HDD 없이도 prepare-uploads로 시스템 디스크에 표준 폴더와 두 웹 업로드 링크를 준비합니다.">
 <style>
   :root{
     --bg:#0b0d12; --panel:#12151c; --border:#232734; --text:#e7e9ee; --muted:#9aa2b1;
@@ -99,7 +99,7 @@
 <div class="wrap">
 
   <header>
-    <span class="badge">v0.3.9 · Ubuntu 22.04·24.04·26.04 이상 · amd64 / arm64 · 정적 바이너리</span>
+    <span class="badge">v0.3.10 · Ubuntu 22.04·24.04·26.04 이상 · amd64 / arm64 · 정적 바이너리</span>
     <h1>hddmount-tui</h1>
     <p class="lead">
       1TB/2TB/4TB/8TB HDD를 안전하게 마운트하는 Go 기반 TUI + CLI 도구.
@@ -248,7 +248,7 @@ dpkg-query -W hddmount-tui
 
 sudo hddmount</code></pre>
     <p style="color:var(--muted);font-size:0.9rem">
-      기존 설치는 <code>sudo apt update &amp;&amp; sudo apt install --only-upgrade hddmount-tui</code>로 갱신합니다. 필수 도구 의존성은 APT가 자동 설치합니다. 설치 후 패키지 버전 0.3.9를 확인하세요.
+      기존 설치는 <code>sudo apt update &amp;&amp; sudo apt install --only-upgrade hddmount-tui</code>로 갱신합니다. 필수 도구 의존성은 APT가 자동 설치합니다. 설치 후 패키지 버전 0.3.10를 확인하세요.
     </p>
   </section>
 
@@ -290,6 +290,7 @@ readlink -f /var/www/html/public/uploads</code></pre>
       이 모드는 포맷·마운트·fstab 변경 없이 새 업로드 폴더만 www-data:www-data 소유자와 755 권한으로 설정하며, 기존 데이터와 소유자·권한은 보존합니다.
       /data 또는 /data/uploads가 별도로 마운트된 경우에는 prepare-uploads를 중단합니다.
       시스템 폴더 모드를 다시 실행할 때도 prepare-uploads를 사용합니다. 기본 link-uploads에는 계속 /data 마운트가 필요합니다.
+      일반 계정에서 sudo로 실행하면 두 링크의 소유자와 그룹을 실행 계정과 기본 그룹으로 설정합니다. 링크 대상의 소유권은 그대로 유지합니다.
       링크 작업은 웹·Node 업로드 쓰기 중지 후 실행하며, 기존 데이터는 자동 복사·삭제·덮어쓰기하지 않습니다.
       빈 폴더와 교체 가능한 잘못된 링크는 .uploads-before-data-*에 백업하며, 연결 실패 시 이전 변경을 복구합니다.
       link-uploads 연결 실패는 비영 종료 코드로 알리고, 일반 마운트 중 링크 연결 실패는 마운트를 유지한 채 오류로 알립니다.

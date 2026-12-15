@@ -1,16 +1,16 @@
 Package: hddmount-tui
-Version: 0.3.9
+Version: 0.3.10
 Architecture: amd64
 Maintainer: Koolsign <noreply@example.com>
-Installed-Size: 3080
+Installed-Size: 3092
 Depends: coreutils, parted, e2fsprogs, util-linux, mount, psmisc
 Recommends: smartmontools
 Suggests: mdadm, initramfs-tools
-Filename: pool/main/hddmount-tui_0.3.9_amd64.deb
-Size: 1319516
-MD5sum: e1a10b83c7d9c19f0a880255f2c3aa3c
-SHA1: ceb4cc6c8dfd103c0482d1ddcaba09dfc4d1e422
-SHA256: eead865e271046b0e66315510015b6ef04eb2d110252d4c1870635b49aff0155
+Filename: pool/main/hddmount-tui_0.3.10_amd64.deb
+Size: 1323130
+MD5sum: 0e53576c8635398a4c20ecca56dd2b07
+SHA1: 912d3c4a81aefb65effe981f35920950a962d0a6
+SHA256: cdd62eaffc8d8e643823b65fa275dadba0883b5be843589dfcfcd80d4c324de6
 Section: utils
 Priority: optional
 Homepage: https://github.com/LeeAn0121/hddmount-tui
