@@ -130,6 +130,16 @@ hddmount --help
 ```
 
 두 웹 경로는 bind mount가 아닌 심볼릭 링크다.
+일반 계정에서 sudo로 실행하면 새 링크와 기존 링크의 소유자를 실행 계정으로 설정한다.
+그룹은 실행 계정의 기본 그룹을 사용한다. 이 작업은 링크 대상의 소유권을 변경하지 않는다.
+root로 직접 실행하면 기존 링크의 소유권을 유지한다.
+
+기본 그룹이 동일한 이름인 `cmc_admin` 계정에서 실행한 결과는 다음과 같다.
+
+```text
+lrwxrwxrwx 1 cmc_admin cmc_admin 13 ... /var/www/html/public/uploads -> /data/uploads
+lrwxrwxrwx 1 cmc_admin cmc_admin 13 ... /var/www/html/uploads -> /data/uploads
+```
 fstab에는 데이터 디스크의 `/data` 마운트만 등록한다.
 기존 파티션의 파일시스템과 대상 장치를 확인한 뒤 실행한다.
 
@@ -139,6 +149,7 @@ sudo hddmount mount --partition sdb1 --mountpoint /data --fstab
 
 # 데이터 디스크는 이미 마운트되어 있고 링크만 수정할 경우
 sudo hddmount link-uploads
+ls -ld /var/www/html/{uploads,public/uploads}
 
 # 두 경로가 같은 저장소를 가리키는지 확인
 findmnt /data
@@ -167,6 +178,7 @@ readlink -f /var/www/html/public/uploads
 ```bash
 # 먼저 웹·Node 업로드 쓰기를 중지한다.
 sudo hddmount prepare-uploads
+ls -ld /var/www/html/{uploads,public/uploads}
 readlink -f /var/www/html/uploads
 readlink -f /var/www/html/public/uploads
 ```
